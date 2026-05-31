@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WorkoutIntake",
+  "type": "object",
+  "properties": {
+    "trainingAge": { "type": "string", "enum": ["none", "<1yr", "1-3yr", "3-5yr", "5yr+"] },
+    "currentRoutine": { "type": ["string", "null"] },
+    "strengthLevel": { "type": "string", "enum": ["beginner", "novice", "intermediate", "advanced"] },
+    "lifts": {
+      "type": "object",
+      "description": "Optional known maxes/working weights",
+      "additionalProperties": { "type": ["number", "string"] }
+    },
+    "conditioning": { "type": ["string", "null"] },
+    "injuries": {
+      "type": "array",
+      "description": "HARD constraint — drives substitution matrix",
+      "items": {
+        "type": "object",
+        "properties": {
+          "area": { "type": "string" },
+          "description": { "type": "string" },
+          "bannedMovements": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["area", "bannedMovements"]
+      }
+    },
+    "jointSensitivities": { "type": "array", "items": { "type": "string" } },
+    "medicalLimitations": { "type": "array", "items": { "type": "string" } },
+    "mobilityNotes": { "type": ["string", "null"] },
+    "environment": { "type": "string", "enum": ["commercial_gym", "home_gym", "garage", "hotel", "bodyweight_only"] },
+    "equipment": { "type": "array", "items": { "type": "string" }, "description": "HARD constraint on exercise selection" },
+    "spaceConstraints": { "type": ["string", "null"] },
+    "noiseConstraints": { "type": ["string", "null"] },
+    "daysPerWeek": { "type": "integer", "minimum": 1, "maximum": 7 },
+    "sessionMinutes": { "type": "integer" },
+    "preferredTimes": { "type": "array", "items": { "type": "string" } },
+    "sleepHours": { "type": ["number", "null"] },
+    "sleepQuality": { "type": ["string", "null"] },
+    "stress": { "type": ["string", "null"] },
+    "jobActivity": { "type": "string", "enum": ["desk", "mixed", "on_feet", "physical"] },
+    "dailySteps": { "type": ["integer", "null"] },
+    "enjoys": { "type": "array", "items": { "type": "string" } },
+    "dislikes": { "type": "array", "items": { "type": "string" } },
+    "priority": { "type": "string", "enum": ["muscle", "fat_loss", "strength", "athleticism", "balanced"] },
+    "targetBodyParts": { "type": "array", "items": { "type": "string" } },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  },
+  "required": ["injuries", "environment", "equipment", "daysPerWeek", "sessionMinutes"]
+}

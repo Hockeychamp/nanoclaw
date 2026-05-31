@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Schedule",
+  "description": "Drives accountability check-ins. Times are local to the user's timezone.",
+  "type": "object",
+  "properties": {
+    "timezone": { "type": "string", "description": "IANA tz, e.g. America/Chicago" },
+    "wakeTime": { "type": "string", "description": "HH:MM 24h" },
+    "checkInTime": { "type": "string", "description": "HH:MM — when the user fills out daily/weekly check-ins" },
+    "weeklyCheckInDay": { "type": "string", "enum": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"] },
+    "workoutDays": { "type": "array", "items": { "type": "string", "enum": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"] } },
+    "workoutTime": { "type": "string", "description": "HH:MM typical training time" },
+    "mealTimes": { "type": "array", "items": { "type": "string" }, "description": "HH:MM list" },
+    "reminderCadence": {
+      "type": "object",
+      "properties": {
+        "morningBrief": { "type": "boolean" },
+        "preWorkoutNudge": { "type": "boolean" },
+        "postWorkoutLog": { "type": "boolean" },
+        "weeklyReview": { "type": "boolean" }
+      }
+    },
+    "scheduledTaskIds": { "type": "array", "items": { "type": "string" }, "description": "IDs returned by schedule_task, for management" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  },
+  "required": ["timezone"]
+}

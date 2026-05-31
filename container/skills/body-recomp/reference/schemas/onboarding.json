@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OnboardingState",
+  "description": "Resumable intake state pointer for the body-recomp coach.",
+  "type": "object",
+  "properties": {
+    "step": {
+      "type": "string",
+      "enum": ["welcome", "profile", "goals", "diet_intake", "workout_intake", "supplements_health", "build", "schedule", "active"]
+    },
+    "subStep": { "type": ["string", "integer", "null"], "description": "Optional pointer within a multi-batch step" },
+    "completedSteps": { "type": "array", "items": { "type": "string" } },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "notes": { "type": "string" }
+  },
+  "required": ["step"]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LabsEntry",
+  "description": "One dated set of blood-work / biomarker values stored under labs/<date>.json. Educational tracking only — not a diagnosis.",
+  "type": "object",
+  "properties": {
+    "date": { "type": "string", "format": "date" },
+    "source": { "type": "string", "description": "Lab/provider name if known" },
+    "fasting": { "type": ["boolean", "null"] },
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "value": { "type": ["number", "string"] },
+          "unit": { "type": "string" },
+          "labRefLow": { "type": ["number", "null"] },
+          "labRefHigh": { "type": ["number", "null"] },
+          "flag": { "type": "string", "enum": ["in_range", "below_range", "above_range", "unknown"] }
+        },
+        "required": ["name", "value", "unit"]
+      }
+    },
+    "userContext": { "type": "string", "description": "Reported meds/supplements/TRT/peptides at time of draw (user-stated)" },
+    "summaryGivenToUser": { "type": "string", "description": "The educational summary text shared (with disclaimers)" },
+    "createdAt": { "type": "string", "format": "date-time" }
+  },
+  "required": ["date", "markers"]
+}

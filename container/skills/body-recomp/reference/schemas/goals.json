@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Goals",
+  "type": "object",
+  "properties": {
+    "primaryGoal": { "type": "string", "enum": ["recomp", "fat_loss", "muscle_gain", "strength", "athleticism", "general_health"] },
+    "targetPhysique": { "type": "string", "description": "Free text — what they want to look/feel like" },
+    "targetWeightKg": { "type": ["number", "null"] },
+    "targetBodyFatPct": { "type": ["number", "null"] },
+    "priorityBodyParts": { "type": "array", "items": { "type": "string" } },
+    "timelineWeeks": { "type": ["integer", "null"] },
+    "deadlines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": { "type": "string" },
+          "date": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "motivation": { "type": "string", "description": "Why this matters to them — used for accountability messaging" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  },
+  "required": ["primaryGoal"]
+}

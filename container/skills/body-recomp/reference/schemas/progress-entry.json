@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProgressEntry",
+  "description": "Weekly (or per-check-in) log under progress/<date>.json. Drives adaptive adjustments.",
+  "type": "object",
+  "properties": {
+    "date": { "type": "string", "format": "date" },
+    "weightKg": { "type": ["number", "null"] },
+    "measurementsCm": { "type": "object", "additionalProperties": { "type": "number" } },
+    "bodyFatPct": { "type": ["number", "null"] },
+    "trainingAdherencePct": { "type": ["number", "null"] },
+    "nutritionAdherencePct": { "type": ["number", "null"] },
+    "avgSleepHours": { "type": ["number", "null"] },
+    "energy": { "type": ["string", "null"] },
+    "hunger": { "type": ["string", "null"] },
+    "gymPerformance": { "type": ["string", "null"], "description": "PRs, progressions, regressions" },
+    "notes": { "type": ["string", "null"] },
+    "adjustmentMade": { "type": ["string", "null"], "description": "What the coach changed and why (auditable)" },
+    "createdAt": { "type": "string", "format": "date-time" }
+  },
+  "required": ["date"]
+}
